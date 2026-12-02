@@ -239,12 +239,15 @@ jpeg_idct_islow (j_decompress_ptr cinfo, jpeg_component_info * compptr,
       /* AC terms all zero */
 #if PASS1_BITS > 0
       int dcval = DEQUANTIZE(inptr[DCTSIZE*0], quantptr[DCTSIZE*0]);
-#else
-      int dcval = DEQUANTIZE(inptr[DCTSIZE*0], quantptr[DCTSIZE*0]);
-#endif
       if (ctr == DCTSIZE)
           CLAMP_DC(dcval);
       dcval <<= PASS1_BITS;
+#else
+      int dcval = DEQUANTIZE(inptr[DCTSIZE*0], quantptr[DCTSIZE*0]);
+      if (ctr == DCTSIZE)
+          CLAMP_DC(dcval);
+#endif
+
       wsptr[DCTSIZE*0] = dcval;
       wsptr[DCTSIZE*1] = dcval;
       wsptr[DCTSIZE*2] = dcval;
@@ -3074,12 +3077,14 @@ jpeg_idct_16x8 (j_decompress_ptr cinfo, jpeg_component_info * compptr,
       /* AC terms all zero */
 #if PASS1_BITS > 0
       int dcval = DEQUANTIZE(inptr[DCTSIZE*0], quantptr[DCTSIZE*0]);
-#else
-      int dcval = DEQUANTIZE(inptr[DCTSIZE*0], quantptr[DCTSIZE*0]);
-#endif
       if (ctr == DCTSIZE)
         CLAMP_DC(dcval);
       dcval <<= PASS1_BITS;
+#else
+      int dcval = DEQUANTIZE(inptr[DCTSIZE*0], quantptr[DCTSIZE*0]);
+      if (ctr == DCTSIZE)
+        CLAMP_DC(dcval);
+#endif
 
       wsptr[DCTSIZE*0] = dcval;
       wsptr[DCTSIZE*1] = dcval;
@@ -5148,12 +5153,15 @@ jpeg_idct_4x8 (j_decompress_ptr cinfo, jpeg_component_info * compptr,
       /* AC terms all zero */
 #if PASS1_BITS > 0
       int dcval = DEQUANTIZE(inptr[DCTSIZE*0], quantptr[DCTSIZE*0]);
-#else
-      int dcval = DEQUANTIZE(inptr[DCTSIZE*0], quantptr[DCTSIZE*0]);
-#endif
       if (ctr == 4)
         CLAMP_DC(dcval);
       dcval <<= PASS1_BITS;
+#else
+      int dcval = DEQUANTIZE(inptr[DCTSIZE*0], quantptr[DCTSIZE*0]);
+      if (ctr == 4)
+        CLAMP_DC(dcval);
+#endif
+
       wsptr[4*0] = dcval;
       wsptr[4*1] = dcval;
       wsptr[4*2] = dcval;
